@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #070708;
+  --surface: #111113;
+  --surface-elevated: #17171a;
+  --border: rgba(255, 255, 255, 0.08);
+  --foreground: #f5f5f7;
+  --muted-foreground: #a1a1aa;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-border: rgba(59, 130, 246, 0.28);
+  --scrollbar-track: #070708;
+  --scrollbar-thumb: #2f2f35;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-preahvihear), ui-sans-serif, system-ui, sans-serif;
+  --font-nav: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  accent-color: var(--accent);
+  overflow-x: clip;
+  background-color: var(--background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.24);
+  color: #f5f5f7;
+}
+
+/* Soft atmospheric silver/blue radial glows */
+.halo-silver {
+  background: radial-gradient(
+    circle,
+    rgba(226, 232, 240, 0.14) 0%,
+    rgba(59, 130, 246, 0.08) 38%,
+    rgba(7, 7, 8, 0) 72%
+  );
+}
+
+.halo-accent {
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(148, 163, 184, 0.07) 42%,
+    rgba(7, 7, 8, 0) 74%
+  );
+}
+
+/* Feathered mask so dark generated images melt seamlessly into #070708 */
+.mask-radial-soft {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.6) 72%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.6) 72%,
+    transparent 96%
+  );
+}
+
+.mask-rounded-edge {
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 84% at 50% 50%,
+    #000 66%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 84% at 50% 50%,
+    #000 66%,
+    transparent 100%
+  );
+}
+
+/* Subtle glass card for overlapping project descriptions */
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(24, 24, 28, 0.86) 0%,
+    rgba(17, 17, 20, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle metallic charcoal gradient for the 2x2 experience cards */
+.exp-card {
+  background: radial-gradient(
+      ellipse 85% 90% at 15% 50%,
+      rgba(59, 130, 246, 0.09) 0%,
+      rgba(226, 232, 240, 0.03) 35%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, #131316 0%, #0e0e11 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.exp-card:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* GSAP SplitText mask helper */
+.gsap-split-mask {
+  overflow: clip;
+}
+
+/* Cursor blink animation for Hero role line */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.caret-blink {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: caret-blink 1.1s step-end infinite;
+  }
+}
+
+/* Native modal dialog overscroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility keeping nodes in accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
