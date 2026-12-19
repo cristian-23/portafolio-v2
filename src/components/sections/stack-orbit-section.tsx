@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { gsap, MOTION_QUERY, useGSAP } from "@/lib/gsap";
 
 interface StackOrbitSectionProps {
@@ -192,9 +193,7 @@ export function StackOrbitSection({ dict }: StackOrbitSectionProps) {
 
             {/* Central glowing CB emblem */}
             <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-linear-to-b from-[#1e293b]/90 to-[#0d0d11] shadow-[0_0_55px_rgba(59,130,246,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] sm:h-28 sm:w-28">
-              <span className="font-mono text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                CB
-              </span>
+              <BrandLogo className="h-14 w-14 sm:h-16 sm:w-16" />
             </div>
           </div>
         </div>

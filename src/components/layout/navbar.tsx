@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FileText, Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -70,9 +71,9 @@ export function Navbar({ locale, shortName, cvUrl, navDict }: NavbarProps) {
           <Link
             href={`/${locale}`}
             aria-label={shortName}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] font-mono text-sm font-bold tracking-tight text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0d0d10] transition-colors hover:border-accent/50"
           >
-            CB
+            <BrandLogo className="h-7 w-7" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
