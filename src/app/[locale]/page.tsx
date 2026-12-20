@@ -51,7 +51,7 @@ async function LocaleHomeContent({
         <ContactSection dict={dict.contact} />
       </main>
 
-      <Footer dict={dict.footer} />
+      <Footer />
     </div>
   );
 }

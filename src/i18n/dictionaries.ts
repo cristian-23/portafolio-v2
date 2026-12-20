@@ -77,9 +77,6 @@ export interface Dictionary {
     cvLabel: string;
     certificatesLabel: string;
   };
-  footer: {
-    builtWith: string;
-  };
 }
 
 const dictionaries: Record<Locale, Dictionary> = {
@@ -173,7 +170,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       viewCaseStudy: "Ver caso de estudio",
       liveDemo: "Demo en vivo",
       sourceCode: "GitHub",
-      ndaBadge: "Código privado (NDA)",
+      ndaBadge: "Código privado",
     },
     caseStudy: {
       backToProjects: "Volver a proyectos",
@@ -198,9 +195,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       emailCopied: "Correo copiado al portapapeles",
       cvLabel: "Ver CV imprimible",
       certificatesLabel: "Certificados",
-    },
-    footer: {
-      builtWith: "Diseñado con estética carbón/plata · Next.js, TypeScript & GSAP.",
     },
   },
   en: {
@@ -292,7 +286,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       viewCaseStudy: "Read case study",
       liveDemo: "Live demo",
       sourceCode: "GitHub",
-      ndaBadge: "Private codebase (NDA)",
+      ndaBadge: "Private repo",
     },
     caseStudy: {
       backToProjects: "Back to projects",
@@ -317,9 +311,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       emailCopied: "Email copied to clipboard",
       cvLabel: "View printable CV",
       certificatesLabel: "Certificates",
-    },
-    footer: {
-      builtWith: "Crafted in charcoal & silver · Next.js, TypeScript & GSAP.",
     },
   },
 };

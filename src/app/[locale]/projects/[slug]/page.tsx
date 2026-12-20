@@ -163,7 +163,7 @@ async function ProjectCaseStudyContent({
             </div>
           ) : null}
 
-          {project.isPrivate ? (
+          {project.slug === "condaty" ? (
             <Card className="mb-8 border-accent-border/60 bg-accent-soft/40 p-5">
               <div className="flex items-start gap-3">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -295,7 +295,7 @@ async function ProjectCaseStudyContent({
         </div>
       </main>
 
-      <Footer dict={dict.footer} />
+      <Footer />
     </div>
   );
 }
